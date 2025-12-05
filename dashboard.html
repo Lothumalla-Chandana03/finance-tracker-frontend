@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Finance Tracker - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/chart.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- NAV -->
+  <nav>
+    <h1>Finance Tracker</h1>
+    <button id="navLogoutBtn">Logout</button>
+  </nav>
+
+  <!-- MAIN LAYOUT -->
+  <main>
+
+    <!-- PAGE TITLE CENTER -->
+    <h2 class="dashboard-title">Dashboard</h2>
+
+    <div class="dashboard-layout">
+
+      <!-- LEFT PANEL -->
+      <div class="left-panel">
+
+        <h3 class="left-title">Filters</h3>
+
+        <input type="text" id="searchInput" placeholder="Search transactions..." />
+        <input type="text" id="categoryFilter" placeholder="Filter by category" />
+        <input type="date" id="fromDate" />
+        <input type="date" id="toDate" />
+
+        <button id="applyFilter" class="left-btn">Apply</button>
+        <button id="clearFilter" class="left-btn clear">Clear</button>
+
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="right-panel">
+
+        <!-- Top Buttons -->
+        <div class="top-buttons">
+          <button id="toggleAddBtn" class="top-btn">Add Transaction</button>
+          <button id="showChartBtn" class="top-btn">Category Summary</button>
+        </div>
+
+        <!-- Add Transaction Form -->
+        <div id="addRect" class="add-rect hidden">
+          <form id="transactionForm">
+            <div class="row">
+              <select id="type" required>
+                <option value="income">Income</option>
+                <option value="expense" selected>Expense</option>
+              </select>
+              <input type="number" id="amount" placeholder="Amount" required />
+              <input type="date" id="date" required />
+            </div>
+
+            <div class="row">
+              <input type="text" id="category" placeholder="Category" required />
+              <input type="text" id="description" placeholder="Description (optional)" />
+            </div>
+
+            <div class="row actions">
+              <button type="submit" id="addTransactionBtn">Add</button>
+              <button type="button" id="cancelAddBtn" class="muted">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+          <div class="card">
+            <h4>Total Income</h4>
+            <p>₹<span id="totalIncome">0</span></p>
+          </div>
+          <div class="card">
+            <h4>Total Expense</h4>
+            <p>₹<span id="totalExpense">0</span></p>
+          </div>
+          <div class="card">
+            <h4>Balance</h4>
+            <p>₹<span id="balance">0</span></p>
+          </div>
+        </div>
+
+        <!-- Transactions Table -->
+        <h3 class="txn-title">Transactions</h3>
+
+        <table id="transactionTable">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <button id="exportCSV" class="csv-btn">Download CSV</button>
+
+        <!-- Chart -->
+      <section id="chartSection" class="charts hidden">
+      <h3>Category-wise Summary</h3>
+
+      <div class="chart-container">
+      <canvas id="categoryChart"></canvas>
+      </div>
+      </section>
+
+      </div>
+
+    </div> <!-- grid end -->
+
+  </main>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

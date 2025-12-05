@@ -1,0 +1,439 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html, body {
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+/* ================= LOGIN PAGE ================= */
+.login-body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #8bb5ff, #d6e4ff, #ffffff,#8bb5ff );
+  overflow: hidden;
+  position: relative;
+}
+
+.login-body::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: rgba(147, 197, 253, 0.5);
+  border-radius: 50%;
+  top: -120px;
+  left: -100px;
+  filter: blur(80px);
+}
+
+.login-body::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  background: rgba(165, 180, 252, 0.4);
+  border-radius: 50%;
+  bottom: -120px;
+  right: -80px;
+  filter: blur(90px);
+}
+
+/* Login/Signup Container */
+.container {
+  position: relative;
+  width: 400px;
+  padding: 2.5rem;
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+  text-align: center;
+  animation: slideUp 0.7s ease-out;
+  z-index: 10;
+}
+
+.container h2 {
+  margin-bottom: 1.5rem;
+  color: #1e3a8a;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.logo {
+  width: 75px;
+  margin-bottom: 1rem;
+  opacity: 0.9;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.9rem;
+  margin-bottom: 1.1rem;
+  border-radius: 10px;
+  border: 1px solid #bfdbfe;
+  background: rgba(255,255,255,0.7);
+  color: #1e293b;
+  font-size: 15px;
+  transition: 0.25s ease;
+}
+
+input::placeholder {
+  color: #64748b;
+}
+
+input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(59,130,246,0.4);
+}
+
+button {
+  width: 100%;
+  padding: 0.9rem;
+  margin-top: 0.5rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s ease;
+  box-shadow: 0 8px 15px rgba(99,102,241,0.3);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+}
+
+p {
+  margin-top: 1rem;
+  font-size: 14px;
+  color: #334155;
+}
+
+p a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+p a:hover {
+  text-decoration: underline;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ================= SIGNUP PAGE ================= */
+.signup-body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #8bb5ff, #d6e4ff, #ffffff, #8bb5ff);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ================= DASHBOARD BODY ================= */
+.dashboard-body {
+  background: linear-gradient(135deg, #8bb5ff, #d6e4ff, #ffffff, #8bb5ff);
+  min-height: 100vh;
+  padding-top: 75px;
+  color: #1e3a8a;
+}
+
+/* ================= NAVBAR ================= */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  padding: 0 22px;
+  background: 135deg, #8bb5ff, #d6e4ff, #ffffff, #8bb5ff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  
+}
+
+nav h1 {
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Logout Button */
+nav button {
+  background: #E05757;
+  width: 70px;
+  height: 35px;
+  border: none;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  /* Center text */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+  
+
+
+nav button:hover {
+  background: #C94848;
+}
+
+/* ================= PAGE TITLE ================= */
+.dashboard-title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #1e3a8a;
+}
+
+/* ================= GRID LAYOUT ================= */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 26% 74%;
+  gap: 20px;
+}
+
+/* ================= LEFT PANEL ================= */
+.left-panel {
+  background: linear-gradient(135deg, #8bb5ff, #d6e4ff, #ffffff, #8bb5ff);
+  padding: 18px;
+  border-radius: 12px;
+  border: none;
+  color: #1e3a8a;
+}
+
+.left-panel input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid #d6e4ff;
+  border-radius: 6px;
+  color: #1e3a8a;
+}
+
+/* Left buttons */
+.left-btn {
+  width: 100%;
+  padding: 10px;
+  background:#3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.left-btn.clear {
+  background: #E05757;
+}
+
+/* ================= RIGHT PANEL ================= */
+.right-panel {
+  background: linear-gradient(135deg, #8bb5ff, #d6e4ff, #ffffff, #8bb5ff);
+  padding: 18px;
+  border-radius: 12px;
+  border: none;
+  color: #1e3a8a;
+}
+
+/* Top Buttons */
+.top-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.top-btn {
+  padding: 9px 14px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.top-btn:hover {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+}
+
+/* Add Form Box */
+.add-rect {
+  background: rgba(255,255,255,0.6);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  border: none;
+  color: #1e3a8a;
+}
+
+.hidden {
+  display: none;
+}
+
+.add-rect input, .add-rect select {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #d6e4ff;
+  background: rgba(255,255,255,0.6);
+  color: #1e3a8a;
+}
+
+/* ================= SUMMARY CARDS ================= */
+.summary-cards {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.summary-cards .card {
+  flex: 1;
+  padding: 14px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  text-align: center;
+  border: none;
+  color: #1e3a8a;
+}
+
+.summary-cards .card p {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+/* ================= TABLE ================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  background:  #8bb5ff;
+  padding: 10px;
+  font-size: 13px;
+  color: #1e3a8a;
+}
+
+tbody td {
+  background: rgba(255,255,255,0.6);
+  border-bottom: 1px solid #d6e4ff;
+  padding: 9px;
+  text-align: center;
+  color: #1e3a8a;
+}
+
+/* Action Buttons */
+.action-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: white;
+}
+
+.edit-btn {
+  background: #E05757 !important;
+}
+
+.edit-btn:hover {
+  background: #C94848 !important;
+}
+
+.delete-btn {
+  background: #E05757 !important;
+  margin-left: 5px;
+}
+
+.delete-btn:hover {
+  background: #C94848 !important;
+}
+
+.update-btn {
+  background: linear-gradient(135deg, #3b82f6, #6366f1) !important;
+  color: white !important;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.update-btn:hover {
+  background: linear-gradient(135deg, #2563eb, #4f46e5) !important;
+}
+
+.cancel-btn {
+  background: #9CA3AF !important;
+  color: white !important;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  opacity: 0.8;
+}
+
+/* ================= CSV EXPORT ================= */
+.csv-btn {
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ================= CHART ================= */
+.chart-container {
+  width: 260px;
+  height: 260px;
+  margin: 20px auto;
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  border: none;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
